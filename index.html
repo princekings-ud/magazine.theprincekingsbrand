@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Magazine & Publications — The Princekings Brand. Editorial design that transforms corporate content into premium publications worth keeping.">
+<title>Magazine & Publications — The Princekings Brand</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/nexa-bold" rel="stylesheet">
+<style>
+  :root {
+    --red:         #F2622A;
+    --red-glow:    rgba(242,98,42,0.24);
+    --olive:       #6B7D23;
+    --bg:          #0C0C0B;
+    --bg2:         #111110;
+    --bg3:         #161614;
+    --white:       #EDEBE6;
+    --muted:       rgba(237,235,230,0.42);
+    --muted2:      rgba(237,235,230,0.22);
+    --border:      rgba(237,235,230,0.07);
+    --border-mid:  rgba(237,235,230,0.13);
+    --border-red:  rgba(242,98,42,0.22);
+    /* magazine accent — warm light yellow */
+    --accent:      #E8D06A;
+    --accent-dark: #C4AC3E;
+    --accent-glow: rgba(232,208,106,0.2);
+    --accent-bg:   rgba(232,208,106,0.09);
+    --accent-bg2:  rgba(232,208,106,0.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Instrument Sans', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    cursor: none;
+  }
+
+  /* ── CURSOR ── */
+  #cur {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width .18s, height .18s;
+    box-shadow: 0 0 10px var(--accent), 0 0 24px var(--accent-glow);
+  }
+  #cur-ring {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(232,208,106,0.4);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    transition: transform .14s ease, width .22s, height .22s;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 800;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 64px;
+    background: rgba(12,12,11,0.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 0.5px solid var(--border);
+    transition: height 0.3s;
+  }
+  nav.scrolled { height: 56px; }
+
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-circle { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+
+  .nav-brand {
+    font-family: 'Nexa Bold', 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.88rem;
+    letter-spacing: -0.06em; text-transform: uppercase;
+    color: var(--white); text-decoration: none;
+  }
+
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em;
+    color: var(--muted); text-decoration: none; transition: color .22s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a.active { color: var(--accent); }
+
+  .nav-cta {
+    padding: 9px 22px; border: 1px solid var(--red);
+    color: var(--red); background: transparent;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+    border-radius: 2px; text-decoration: none; cursor: none;
+    transition: background .22s, color .22s, box-shadow .22s;
+  }
+  .nav-cta:hover { background: var(--red); color: #000; box-shadow: 0 0 22px var(--red-glow); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 140px 5% 100px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(237,235,230,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(237,235,230,0.025) 1px, transparent 1px);
+    background-size: 68px 68px; pointer-events: none;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 72%);
+  }
+
+  .hero-glow {
+    position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 600px;
+    background: radial-gradient(ellipse at 50% 30%, rgba(232,208,106,0.09) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-glow-b {
+    position: absolute; bottom: -80px; left: 50%; transform: translateX(-50%);
+    width: 700px; height: 400px;
+    background: radial-gradient(ellipse, rgba(107,125,35,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(237,235,230,0.05); border: 0.5px solid var(--border-mid);
+    border-radius: 100px; padding: 8px 18px;
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 48px; position: relative;
+    opacity: 0; animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.1s forwards;
+  }
+
+  .accent-dot {
+    width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent-glow);
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.55); opacity: 0.35; } }
+
+  .hero-h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(48px, 7vw, 102px);
+    line-height: 1; letter-spacing: -0.025em; margin-bottom: 32px;
+    position: relative; opacity: 0;
+    animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.25s forwards;
+    max-width: 920px;
+  }
+
+  .hero-h1 .block { display: block; }
+  .hero-h1 .c-accent { color: var(--accent); }
+  .hero-h1 .c-dim { color: rgba(237,235,230,0.28); }
+
+  .hero-sub {
+    font-size: 1rem; line-height: 1.78; color: var(--muted); font-weight: 300;
+    max-width: 520px; margin: 0 auto 52px; position: relative;
+    opacity: 0; animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.4s forwards;
+  }
+
+  .hero-btns {
+    display: flex; align-items: center; justify-content: center;
+    gap: 14px; flex-wrap: wrap; position: relative;
+    opacity: 0; animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.55s forwards;
+  }
+
+  .btn-primary {
+    padding: 13px 30px; background: var(--red); color: #000;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em;
+    border: none; border-radius: 2px; cursor: none; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: box-shadow .25s, transform .2s;
+  }
+  .btn-primary:hover { box-shadow: 0 0 30px var(--red-glow); transform: translateY(-2px); }
+
+  .btn-outline {
+    padding: 13px 30px; background: transparent; color: var(--white);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    border: 1px solid rgba(237,235,230,0.18); border-radius: 2px;
+    cursor: none; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color .25s, color .25s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Hero stats */
+  .hero-stats {
+    display: flex; align-items: center; justify-content: center; gap: 0;
+    margin-top: 72px; border: 0.5px solid var(--border-mid);
+    border-radius: 4px; overflow: hidden;
+    opacity: 0; animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 0.7s forwards;
+  }
+
+  .h-stat {
+    padding: 18px 36px; text-align: center;
+    border-right: 0.5px solid var(--border-mid);
+  }
+  .h-stat:last-child { border-right: none; }
+
+  .h-stat-n {
+    font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800;
+    letter-spacing: -0.04em; line-height: 1; color: var(--white); margin-bottom: 4px;
+  }
+  .h-stat-n span { color: var(--accent); }
+  .h-stat-l { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); }
+
+  /* ── TICKER ── */
+  #ticker {
+    background: var(--bg2); border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    padding: 14px 0; overflow: hidden; white-space: nowrap; position: relative;
+  }
+  #ticker::before, #ticker::after {
+    content: ''; position: absolute; top: 0; bottom: 0;
+    width: 120px; z-index: 2; pointer-events: none;
+  }
+  #ticker::before { left: 0; background: linear-gradient(90deg, var(--bg2) 0%, transparent 100%); }
+  #ticker::after  { right: 0; background: linear-gradient(-90deg, var(--bg2) 0%, transparent 100%); }
+
+  .ticker-track { display: inline-flex; animation: tickerScroll 28s linear infinite; }
+  @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  .tick-item {
+    display: inline-flex; align-items: center; gap: 18px; padding: 0 24px;
+    font-family: 'Syne', sans-serif; font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted2);
+    transition: color 0.2s;
+  }
+  .tick-item:hover { color: var(--accent); }
+  .tick-sep { display: inline-block; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; opacity: 0.5; flex-shrink: 0; }
+
+  /* ── SHARED SECTION STYLES ── */
+  .sec-eyebrow {
+    display: block; font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 18px; text-align: center;
+  }
+
+  .sec-h2 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(34px, 4vw, 54px); letter-spacing: -0.025em;
+    line-height: 1.05; text-align: center; margin-bottom: 14px;
+  }
+
+  .sec-p {
+    font-size: 0.92rem; color: var(--muted); font-weight: 300;
+    text-align: center; max-width: 500px; margin: 0 auto; line-height: 1.72;
+  }
+
+  .sec-head { text-align: center; margin-bottom: 56px; }
+
+  /* ── PROJECTS (comes first after hero) ── */
+  .projects { padding: 120px 5%; background: var(--bg2); }
+
+  /* Category filter tabs */
+  .filter-tabs {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 52px;
+  }
+
+  .filter-tab {
+    padding: 8px 20px;
+    background: transparent;
+    border: 0.5px solid var(--border-mid);
+    border-radius: 100px; color: var(--muted);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em;
+    cursor: none; transition: background .2s, color .2s, border-color .2s;
+  }
+
+  .filter-tab:hover { color: var(--white); border-color: rgba(237,235,230,0.3); }
+
+  .filter-tab.active {
+    background: var(--accent-bg2); border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Project grid */
+  .proj-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; max-width: 1200px; margin: 0 auto;
+    transition: opacity .3s;
+  }
+
+  .proj-card {
+    border-radius: 4px; overflow: hidden;
+    border: 0.5px solid var(--border); background: var(--bg3);
+    transition: transform .35s cubic-bezier(0.16,1,0.3,1), border-color .3s;
+    cursor: none; display: flex; flex-direction: column;
+  }
+  .proj-card:hover { transform: translateY(-7px); border-color: rgba(232,208,106,0.3); }
+  .proj-card.featured { grid-column: span 2; }
+  .proj-card.hidden { display: none; }
+
+  .proj-img {
+    width: 100%; aspect-ratio: 16/9; overflow: hidden; flex-shrink: 0; position: relative;
+  }
+  .proj-card.featured .proj-img { aspect-ratio: 21/9; }
+
+  .proj-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .6s cubic-bezier(0.16,1,0.3,1);
+  }
+  .proj-card:hover .proj-img img { transform: scale(1.04); }
+
+  /* Hover overlay */
+  .proj-overlay {
+    position: absolute; inset: 0;
+    background: rgba(12,12,11,0.7);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity .3s;
+  }
+  .proj-card:hover .proj-overlay { opacity: 1; }
+  .proj-overlay-btn {
+    padding: 10px 22px; background: var(--accent); color: #000;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    border-radius: 2px;
+  }
+
+  .proj-meta { padding: 20px 22px; flex: 1; }
+
+  .proj-tag {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 7px; opacity: 0.9;
+  }
+
+  .proj-title {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.98rem; letter-spacing: -0.01em;
+    color: var(--white); margin-bottom: 8px; line-height: 1.3;
+  }
+
+  .proj-desc {
+    font-size: 0.8rem; line-height: 1.68; color: var(--muted2); font-weight: 300;
+  }
+
+  /* ── PROJECT MODAL ── */
+  .proj-modal {
+    display: none; position: fixed; inset: 0; z-index: 1000;
+    background: rgba(0,0,0,0.9); backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    align-items: center; justify-content: center;
+    padding: 24px; cursor: none;
+  }
+  .proj-modal.open { display: flex; }
+
+  .modal-box {
+    background: var(--bg2); border: 0.5px solid var(--border-mid);
+    border-radius: 4px; max-width: 1000px; width: 100%;
+    max-height: 90vh; overflow-y: auto; position: relative;
+  }
+
+  .modal-close {
+    position: absolute; top: 16px; right: 20px; z-index: 10;
+    background: rgba(237,235,230,0.06); border: 0.5px solid var(--border);
+    color: var(--white); font-size: 1.2rem;
+    width: 34px; height: 34px; border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: none; transition: background .2s, color .2s;
+  }
+  .modal-close:hover { background: var(--red); border-color: var(--red); color: #000; }
+
+  .modal-hero-img {
+    width: 100%; aspect-ratio: 21/9; overflow: hidden;
+  }
+  .modal-hero-img img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+
+  .modal-body { padding: 36px 40px; }
+
+  .modal-tag {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 10px; opacity: 0.9;
+  }
+
+  .modal-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.6rem; letter-spacing: -0.025em; line-height: 1.15;
+    color: var(--white); margin-bottom: 16px;
+  }
+
+  .modal-desc {
+    font-size: 0.88rem; line-height: 1.78; color: var(--muted); font-weight: 300;
+    margin-bottom: 32px; max-width: 680px;
+  }
+
+  /* Results block */
+  .modal-results {
+    background: var(--accent-bg); border: 0.5px solid rgba(232,208,106,0.2);
+    border-left: 2px solid var(--accent);
+    border-radius: 2px; padding: 20px 22px; margin-bottom: 28px;
+  }
+
+  .modal-results-label {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 14px;
+  }
+
+  .results-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+
+  .result-item { text-align: center; }
+
+  .result-num {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.6rem; letter-spacing: -0.04em; color: var(--accent);
+    line-height: 1; margin-bottom: 4px;
+  }
+
+  .result-label { font-size: 0.72rem; color: var(--muted); line-height: 1.45; }
+
+  /* Deliverables */
+  .modal-deliverables { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+
+  .deliv-tag {
+    background: rgba(237,235,230,0.05); border: 0.5px solid var(--border);
+    border-radius: 2px; padding: 5px 12px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em; color: var(--muted);
+  }
+
+  /* Similar projects */
+  .modal-similar { margin-top: 36px; padding-top: 28px; border-top: 0.5px solid var(--border); }
+
+  .modal-similar-label {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted2); margin-bottom: 18px;
+  }
+
+  .similar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+  .sim-card {
+    border-radius: 4px; overflow: hidden; border: 0.5px solid var(--border);
+    background: var(--bg3); cursor: none;
+    transition: transform .3s, border-color .3s;
+  }
+  .sim-card:hover { transform: translateY(-4px); border-color: rgba(232,208,106,0.3); }
+
+  .sim-img {
+    width: 100%; aspect-ratio: 16/9; overflow: hidden;
+  }
+  .sim-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .sim-meta { padding: 12px 14px; }
+  .sim-tag { font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; opacity: 0.8; }
+  .sim-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.8rem; color: var(--muted); }
+
+  /* ── WHAT WE DO ── */
+  .what { padding: 120px 5%; background: var(--bg); }
+
+  .what-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; max-width: 1100px; margin: 0 auto;
+  }
+
+  .what-card {
+    border-radius: 4px; padding: 34px 28px;
+    transition: transform .35s cubic-bezier(0.16,1,0.3,1), filter .3s;
+    cursor: none;
+  }
+  .what-card:hover { transform: translateY(-6px); filter: brightness(1.08); }
+
+  .wc-1 { background: rgba(232,208,106,0.1); }
+  .wc-2 { background: rgba(242,98,42,0.09); }
+  .wc-3 { background: rgba(107,125,35,0.11); }
+  .wc-4 { background: rgba(196,154,69,0.1); }
+  .wc-5 { background: rgba(160,100,220,0.09); }
+
+  .wc-icon { font-size: 1.8rem; margin-bottom: 18px; display: block; line-height: 1; }
+
+  .wc-num {
+    font-family: 'Syne', sans-serif; font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.14em; margin-bottom: 8px;
+  }
+  .wc-1 .wc-num { color: var(--accent); }
+  .wc-2 .wc-num { color: #F2622A; }
+  .wc-3 .wc-num { color: #8AA62A; }
+  .wc-4 .wc-num { color: #C49A45; }
+  .wc-5 .wc-num { color: #A064DC; }
+
+  .wc-name {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 1.05rem; letter-spacing: -0.01em;
+    line-height: 1.2; margin-bottom: 10px; color: var(--white);
+  }
+
+  .wc-desc { font-size: 0.82rem; line-height: 1.7; color: var(--muted); font-weight: 300; }
+
+  /* ── PRICING ── */
+  .pricing { padding: 120px 5%; background: var(--bg2); }
+
+  .pricing-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 10px; max-width: 1100px; margin: 64px auto 0;
+  }
+
+  .price-card {
+    background: var(--bg3); border: 0.5px solid var(--border);
+    border-radius: 4px; padding: 36px 30px;
+    display: flex; flex-direction: column;
+    transition: transform .35s cubic-bezier(0.16,1,0.3,1), border-color .3s;
+    cursor: none; position: relative;
+  }
+  .price-card:hover { transform: translateY(-6px); border-color: var(--border-mid); }
+
+  .price-card.featured-plan {
+    border-color: rgba(232,208,106,0.3);
+    background: rgba(232,208,106,0.06);
+  }
+
+  .plan-badge {
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #000;
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 0 0 6px 6px;
+  }
+
+  .plan-name {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1rem; letter-spacing: -0.01em; color: var(--white);
+    margin-bottom: 8px; text-transform: uppercase;
+  }
+
+  .plan-desc { font-size: 0.8rem; color: var(--muted); font-weight: 300; line-height: 1.6; margin-bottom: 28px; }
+
+  .plan-price { margin-bottom: 28px; }
+  .plan-price .from-label { display: block; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); margin-bottom: 6px; }
+  .plan-price .currency { font-family: 'Instrument Sans', sans-serif; font-size: 0.85rem; font-weight: 500; color: var(--muted); vertical-align: super; }
+  .plan-price .amount { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.4rem; letter-spacing: -0.05em; color: var(--white); line-height: 1; }
+  .plan-price .usd { font-family: 'Instrument Sans', sans-serif; font-size: 0.8rem; color: var(--muted2); margin-left: 6px; font-weight: 300; }
+
+  .plan-divider { height: 0.5px; background: var(--border); margin-bottom: 24px; }
+
+  .plan-features { list-style: none; flex: 1; margin-bottom: 32px; }
+  .plan-features li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.82rem; color: var(--muted); font-weight: 300; line-height: 1.55;
+    padding: 6px 0; border-bottom: 0.5px solid var(--border);
+  }
+  .plan-features li:last-child { border-bottom: none; }
+  .feat-check { color: var(--accent); font-size: 0.9rem; flex-shrink: 0; margin-top: 1px; }
+
+  .plan-cta {
+    display: block; text-align: center; padding: 12px 20px;
+    background: transparent; border: 1px solid var(--border-mid);
+    color: var(--white); font-family: 'Instrument Sans', sans-serif;
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+    border-radius: 2px; text-decoration: none; cursor: none;
+    transition: background .22s, color .22s, border-color .22s, box-shadow .22s;
+  }
+  .plan-cta:hover { background: var(--red); border-color: var(--red); color: #000; box-shadow: 0 0 22px var(--red-glow); }
+  .price-card.featured-plan .plan-cta { background: var(--accent); border-color: var(--accent); color: #000; }
+  .price-card.featured-plan .plan-cta:hover { background: var(--red); border-color: var(--red); box-shadow: 0 0 22px var(--red-glow); }
+
+  .pricing-note { font-size: 0.82rem; color: var(--muted2); text-align: center; margin-top: 20px; font-weight: 300; }
+  .pricing-note a { color: var(--accent); text-decoration: none; }
+
+  /* ── PROCESS ── */
+  .process { padding: 120px 5%; background: var(--bg); }
+
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 10px; max-width: 1100px; margin: 64px auto 0;
+  }
+
+  .step {
+    background: var(--bg2); border: 0.5px solid var(--border);
+    border-radius: 4px; padding: 28px 22px;
+    transition: transform .3s cubic-bezier(0.16,1,0.3,1), border-color .3s;
+    cursor: none;
+  }
+  .step:hover { transform: translateY(-5px); border-color: var(--border-mid); }
+
+  .step-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--bg3); border: 0.5px solid rgba(232,208,106,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 800;
+    color: var(--accent); margin-bottom: 20px;
+  }
+
+  .step-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em; color: var(--white); margin-bottom: 8px; }
+  .step-desc { font-size: 0.8rem; line-height: 1.65; color: var(--muted); font-weight: 300; }
+
+  /* ── CTA ── */
+  .cta {
+    padding: 140px 5%; text-align: center;
+    background: var(--bg2); position: relative; overflow: hidden;
+  }
+  .cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(232,208,106,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-sig { font-family: 'Instrument Sans', sans-serif; font-weight: 300; font-size: 0.9rem; color: var(--muted); margin-bottom: 20px; display: block; position: relative; letter-spacing: 0.06em; }
+  .cta-h2 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(38px, 5vw, 68px); letter-spacing: -0.03em; line-height: 1.02; margin-bottom: 22px; max-width: 780px; margin-left: auto; margin-right: auto; position: relative; }
+  .cta-h2 em { font-style: normal; color: var(--accent); }
+  .cta-sub { font-size: 1rem; color: var(--muted); font-weight: 300; max-width: 480px; margin: 0 auto 52px; line-height: 1.72; position: relative; }
+  .cta-btns { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; position: relative; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--bg); padding: 68px 5% 36px; border-top: 0.5px solid var(--border); }
+
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 52px; margin-bottom: 60px; }
+
+  .f-about h3 { font-family: 'Nexa Bold', 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700; letter-spacing: -0.06em; text-transform: uppercase; color: var(--white); margin-bottom: 12px; }
+  .f-about p { font-size: 0.82rem; color: var(--muted2); line-height: 1.72; font-weight: 300; max-width: 280px; margin-bottom: 26px; }
+
+  .socials { display: flex; gap: 9px; }
+  .soc { width: 34px; height: 34px; border-radius: 2px; background: rgba(237,235,230,0.04); border: 0.5px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted2); font-size: 0.72rem; font-weight: 600; text-decoration: none; cursor: none; transition: background .2s, color .2s, border-color .2s, box-shadow .2s; }
+  .soc:hover { background: var(--red); color: #000; border-color: var(--red); box-shadow: 0 0 14px var(--red-glow); }
+
+  .f-col h4 { font-family: 'Instrument Sans', sans-serif; font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted2); margin-bottom: 22px; }
+  .f-col ul { list-style: none; }
+  .f-col li { margin-bottom: 12px; }
+  .f-col a { font-size: 0.82rem; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .f-col a:hover { color: var(--white); }
+
+  .f-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 26px; border-top: 0.5px solid var(--border); }
+  .f-bottom p { font-size: 0.7rem; color: var(--muted2); letter-spacing: 0.06em; }
+  .f-bottom a { font-size: 0.7rem; color: var(--muted2); text-decoration: none; transition: color .2s; }
+  .f-bottom a:hover { color: var(--white); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .75s cubic-bezier(0.16,1,0.3,1), transform .75s cubic-bezier(0.16,1,0.3,1); }
+  .reveal.on { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    nav { padding: 0 6%; } nav .nav-links { display: none; }
+    .hero { padding: 120px 6% 80px; }
+    .proj-grid, .what-grid, .pricing-grid, .process-steps, .similar-grid { grid-template-columns: 1fr; }
+    .proj-card.featured { grid-column: span 1; }
+    .results-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    .modal-body { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="https://theprincekingsbrand.com" class="nav-logo">
+    <div class="logo-circle">
+      <img src="logo.png" alt="The Princekings Brand" style="width:36px;height:36px;border-radius:50%;display:block;object-fit:cover;">
+    </div>
+    <span class="nav-brand">The Princekings Brand</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="https://theprincekingsbrand.com">Home</a></li>
+    <li><a href="https://theprincekingsbrand.com#services">Services</a></li>
+    <li><a href="#projects" class="active">Work</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="https://score.theprincekingsbrand.com">Brand Score</a></li>
+    <li><a href="https://wa.me/2348147065225" class="nav-cta">Start a Project</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-b"></div>
+
+  <div class="hero-eyebrow">
+    <span class="accent-dot"></span>
+    Magazine &amp; Publication Design
+  </div>
+
+  <h1 class="hero-h1">
+    <span class="block">Editorial Design</span>
+    <span class="block c-accent">That Gets</span>
+    <span class="block c-dim">Kept.</span>
+  </h1>
+
+  <p class="hero-sub">
+    From corporate annual reports to commercial magazines — we design publications that stop being documents and become brand assets your audience actually keeps.
+  </p>
+
+  <div class="hero-btns">
+    <a href="https://wa.me/2348147065225" class="btn-primary">Start a Publication &rarr;</a>
+    <a href="#projects" class="btn-outline">See Our Work</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="h-stat">
+      <div class="h-stat-n">5<span>+</span></div>
+      <div class="h-stat-l">Publication Types</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-n">48<span>+</span></div>
+      <div class="h-stat-l">Pages Per Project Avg</div>
+    </div>
+    <div class="h-stat">
+      <div class="h-stat-n">100<span>%</span></div>
+      <div class="h-stat-l">Print-Ready Delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div id="ticker">
+  <div class="ticker-track">
+    <span class="tick-item">Annual Reports<span class="tick-sep"></span></span>
+    <span class="tick-item">Corporate Magazines<span class="tick-sep"></span></span>
+    <span class="tick-item">Brand Brochures<span class="tick-sep"></span></span>
+    <span class="tick-item">Editorial Layout<span class="tick-sep"></span></span>
+    <span class="tick-item">Brand Profiles<span class="tick-sep"></span></span>
+    <span class="tick-item">Typography Systems<span class="tick-sep"></span></span>
+    <span class="tick-item">Data Visualisation<span class="tick-sep"></span></span>
+    <span class="tick-item">Print-Ready Files<span class="tick-sep"></span></span>
+    <span class="tick-item">Stakeholder Reports<span class="tick-sep"></span></span>
+    <span class="tick-item">Commercial Magazines<span class="tick-sep"></span></span>
+    <span class="tick-item">Photo Art Direction<span class="tick-sep"></span></span>
+    <!-- duplicate -->
+    <span class="tick-item">Annual Reports<span class="tick-sep"></span></span>
+    <span class="tick-item">Corporate Magazines<span class="tick-sep"></span></span>
+    <span class="tick-item">Brand Brochures<span class="tick-sep"></span></span>
+    <span class="tick-item">Editorial Layout<span class="tick-sep"></span></span>
+    <span class="tick-item">Brand Profiles<span class="tick-sep"></span></span>
+    <span class="tick-item">Typography Systems<span class="tick-sep"></span></span>
+    <span class="tick-item">Data Visualisation<span class="tick-sep"></span></span>
+    <span class="tick-item">Print-Ready Files<span class="tick-sep"></span></span>
+    <span class="tick-item">Stakeholder Reports<span class="tick-sep"></span></span>
+    <span class="tick-item">Commercial Magazines<span class="tick-sep"></span></span>
+    <span class="tick-item">Photo Art Direction<span class="tick-sep"></span></span>
+  </div>
+</div>
+
+<!-- PROJECTS — after hero -->
+<section class="projects" id="projects">
+  <div class="sec-head">
+    <span class="sec-eyebrow">Selected Projects</span>
+    <h2 class="sec-h2 reveal">Publications That<br>Speak for Themselves</h2>
+    <p class="sec-p reveal">Click any project to see the full case study, similar work in the category, and results delivered.</p>
+  </div>
+
+  <!-- Filter tabs -->
+  <div class="filter-tabs">
+    <button class="filter-tab active" data-filter="all">All</button>
+    <button class="filter-tab" data-filter="annual-report">Annual Reports</button>
+    <button class="filter-tab" data-filter="corporate-mag">Corporate Magazine</button>
+    <button class="filter-tab" data-filter="commercial-mag">Commercial Magazine</button>
+    <button class="filter-tab" data-filter="brochure">Brand Brochure</button>
+    <button class="filter-tab" data-filter="newsletter">Newsletter</button>
+  </div>
+
+  <div class="proj-grid" id="proj-grid">
+
+    <!-- PROJECT 1 — SWAP: replace src with your real image -->
+    <div class="proj-card featured reveal" data-cat="annual-report" onclick="openModal(0)">
+      <div class="proj-img">
+        <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=1200&q=85" alt="Vantage Corp Annual Report">
+        <div class="proj-overlay"><span class="proj-overlay-btn">View Case Study</span></div>
+      </div>
+      <div class="proj-meta">
+        <div class="proj-tag">Annual Report · Corporate · 2024</div>
+        <div class="proj-title">Vantage Corp — Annual Report 2024</div>
+        <div class="proj-desc">A 52-page flagship publication for a pan-African financial services group. Full editorial design, custom data visualisations, and print-ready file delivery.</div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 — SWAP: replace src with your real image -->
+    <div class="proj-card reveal d1" data-cat="commercial-mag" onclick="openModal(1)">
+      <div class="proj-img">
+        <img src="https://images.unsplash.com/photo-1512314889357-e157c22f938d?w=800&q=85" alt="Meridian Quarterly">
+        <div class="proj-overlay"><span class="proj-overlay-btn">View Case Study</span></div>
+      </div>
+      <div class="proj-meta">
+        <div class="proj-tag">Commercial Magazine · 2024</div>
+        <div class="proj-title">Meridian Quarterly</div>
+        <div class="proj-desc">A premium business lifestyle magazine targeting C-suite executives. Issue design, cover direction, and feature spreads.</div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 — SWAP: replace src with your real image -->
+    <div class="proj-card reveal" data-cat="brochure" onclick="openModal(2)">
+      <div class="proj-img">
+        <img src="https://images.unsplash.com/photo-1634942537034-2531766767d1?w=800&q=85" alt="Apex Group Brand Brochure">
+        <div class="proj-overlay"><span class="proj-overlay-btn">View Case Study</span></div>
+      </div>
+      <div class="proj-meta">
+        <div class="proj-tag">Brand Brochure · 2024</div>
+        <div class="proj-title">Apex Group — Brand Profile</div>
+        <div class="proj-desc">A 24-page brand brochure and company profile designed to be the definitive leave-behind for executive pitches and partnership conversations.</div>
+      </div>
+    </div>
+
+    <!-- PROJECT 4 — SWAP: replace src with your real image -->
+    <div class="proj-card reveal d1" data-cat="corporate-mag" onclick="openModal(3)">
+      <div class="proj-img">
+        <img src="https://images.unsplash.com/photo-1553484771-371a605b060b?w=800&q=85" alt="Apex Stakeholder Magazine">
+        <div class="proj-overlay"><span class="proj-overlay-btn">View Case Study</span></div>
+      </div>
+      <div class="proj-meta">
+        <div class="proj-tag">Corporate Magazine · 2023</div>
+        <div class="proj-title">Apex Group — Stakeholder Magazine</div>
+        <div class="proj-desc">A twice-yearly stakeholder publication covering performance, culture, and strategy for a logistics conglomerate.</div>
+      </div>
+    </div>
+
+    <!-- PROJECT 5 — SWAP: replace src with your real image -->
+    <div class="proj-card reveal d2" data-cat="newsletter" onclick="openModal(4)">
+      <div class="proj-img">
+        <img src="https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=800&q=85" alt="Solace Labs Newsletter">
+        <div class="proj-overlay"><span class="proj-overlay-btn">View Case Study</span></div>
+      </div>
+      <div class="proj-meta">
+        <div class="proj-tag">Brand Newsletter · 2024</div>
+        <div class="proj-title">Solace Labs — Quarterly Newsletter</div>
+        <div class="proj-desc">A quarterly print and digital newsletter. Content structure, editorial design, and print-ready files delivered each quarter.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECT MODAL -->
+<div id="proj-modal" class="proj-modal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div class="modal-hero-img">
+      <img id="modal-img" src="" alt="">
+    </div>
+    <div class="modal-body">
+      <div class="modal-tag" id="modal-tag"></div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <p class="modal-desc" id="modal-desc"></p>
+
+      <!-- Results -->
+      <div class="modal-results">
+        <div class="modal-results-label">Results Delivered</div>
+        <div class="results-grid" id="modal-results"></div>
+      </div>
+
+      <!-- Deliverables -->
+      <div class="modal-deliverables" id="modal-deliverables"></div>
+
+      <a href="https://wa.me/2348147065225" class="btn-primary" style="margin-bottom:36px;display:inline-flex;">Start a Similar Project &rarr;</a>
+
+      <!-- Similar projects in category -->
+      <div class="modal-similar">
+        <div class="modal-similar-label" id="modal-similar-label">More Annual Reports</div>
+        <div class="similar-grid" id="modal-similar-grid"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT WE DO -->
+<section class="what" id="services">
+  <div class="sec-head">
+    <span class="sec-eyebrow">What We Design</span>
+    <h2 class="sec-h2 reveal">Five Publication Types.<br>One Standard.</h2>
+    <p class="sec-p reveal">We work across corporate, commercial, and brand publishing — each with its own audience, intent, and design language.</p>
+  </div>
+
+  <div class="what-grid">
+    <div class="what-card wc-1 reveal">
+      <span class="wc-icon">🏛️</span>
+      <div class="wc-num">01</div>
+      <div class="wc-name">Corporate Publications</div>
+      <div class="wc-desc">Annual reports, stakeholder magazines, and company newsletters designed to signal authority and build investor confidence in every boardroom.</div>
+    </div>
+    <div class="what-card wc-2 reveal d1">
+      <span class="wc-icon">📰</span>
+      <div class="wc-num">02</div>
+      <div class="wc-name">Commercial Magazines</div>
+      <div class="wc-desc">Consumer and trade magazines for media companies and publishers. Cover design, feature spreads, and full issue production management.</div>
+    </div>
+    <div class="what-card wc-3 reveal d2">
+      <span class="wc-icon">📋</span>
+      <div class="wc-num">03</div>
+      <div class="wc-name">Brand Brochure &amp; Profile</div>
+      <div class="wc-desc">Your brand brochure is the document that closes partnerships. We design company profiles and brand brochures that make decision-makers stop and read — premium, precise, and built to convert.</div>
+    </div>
+    <div class="what-card wc-4 reveal">
+      <span class="wc-icon">📊</span>
+      <div class="wc-num">04</div>
+      <div class="wc-name">Annual Report Design</div>
+      <div class="wc-desc">We transform dense financial content into a premium editorial experience — custom infographics, data visualisations, and photography direction included.</div>
+    </div>
+    <div class="what-card wc-5 reveal d1">
+      <span class="wc-icon">✉️</span>
+      <div class="wc-num">05</div>
+      <div class="wc-name">Brand Newsletters</div>
+      <div class="wc-desc">Quarterly and monthly print and digital newsletters — designed to keep your audience engaged, informed, and feeling like insiders.</div>
+    </div>
+    <!-- spacer card for grid balance -->
+    <div class="what-card reveal d2" style="background:rgba(237,235,230,0.03);border:0.5px dashed var(--border);display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;">
+      <div>
+        <div style="font-size:1.5rem;margin-bottom:10px;">💬</div>
+        <div style="font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:8px;">Need something else?</div>
+        <div style="font-size:0.78rem;color:var(--muted);line-height:1.6;margin-bottom:16px;">We take on custom publication briefs. Tell us what you have in mind.</div>
+        <a href="https://wa.me/2348147065225" style="font-size:0.75rem;color:var(--accent);text-decoration:none;letter-spacing:0.06em;">Let's Talk &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="sec-head">
+    <span class="sec-eyebrow">Investment</span>
+    <h2 class="sec-h2 reveal">Transparent Pricing.<br>Premium Output.</h2>
+    <p class="sec-p reveal">All publications are project-based. Prices depend on page count, complexity, and timeline.</p>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <div class="plan-name">Newsletter &amp; Brochure</div>
+      <div class="plan-desc">Brand newsletters, company profiles, brochures, and short-form publications up to 20 pages.</div>
+      <div class="plan-price">
+        <span class="from-label">Starting from</span>
+        <span class="currency">₦</span><span class="amount">180,000</span>
+        <span class="usd">/ ~$115</span>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="feat-check">✦</span>Up to 20 pages</li>
+        <li><span class="feat-check">✦</span>Editorial layout design</li>
+        <li><span class="feat-check">✦</span>2 cover concepts</li>
+        <li><span class="feat-check">✦</span>Print-ready PDF delivery</li>
+        <li><span class="feat-check">✦</span>Digital version included</li>
+        <li><span class="feat-check">✦</span>1 revision round</li>
+      </ul>
+      <a href="https://wa.me/2348147065225" class="plan-cta">Get a Quote &rarr;</a>
+    </div>
+
+    <div class="price-card featured-plan reveal d1">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-name">Corporate Publication</div>
+      <div class="plan-desc">Annual reports, stakeholder magazines, and corporate publications from 24–60 pages.</div>
+      <div class="plan-price">
+        <span class="from-label">Starting from</span>
+        <span class="currency">₦</span><span class="amount">450,000</span>
+        <span class="usd">/ ~$280</span>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="feat-check">✦</span>24–60 pages</li>
+        <li><span class="feat-check">✦</span>Full editorial layout system</li>
+        <li><span class="feat-check">✦</span>Custom infographics &amp; data viz</li>
+        <li><span class="feat-check">✦</span>Photography art direction</li>
+        <li><span class="feat-check">✦</span>3 cover concepts</li>
+        <li><span class="feat-check">✦</span>Print-ready + digital PDF</li>
+        <li><span class="feat-check">✦</span>2 revision rounds</li>
+      </ul>
+      <a href="https://wa.me/2348147065225" class="plan-cta">Get a Quote &rarr;</a>
+    </div>
+
+    <div class="price-card reveal d2">
+      <div class="plan-name">Commercial Magazine</div>
+      <div class="plan-desc">Consumer and trade magazines for publishers and media brands. Priced per issue.</div>
+      <div class="plan-price">
+        <span class="from-label">Starting from</span>
+        <span class="currency">₦</span><span class="amount">680,000</span>
+        <span class="usd">/ ~$425</span>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="feat-check">✦</span>48–100+ pages</li>
+        <li><span class="feat-check">✦</span>Full issue design system</li>
+        <li><span class="feat-check">✦</span>Cover + feature spread design</li>
+        <li><span class="feat-check">✦</span>Photography &amp; styling direction</li>
+        <li><span class="feat-check">✦</span>Ad page templates</li>
+        <li><span class="feat-check">✦</span>Issue retainer available</li>
+        <li><span class="feat-check">✦</span>Unlimited revisions</li>
+      </ul>
+      <a href="https://wa.me/2348147065225" class="plan-cta">Get a Quote &rarr;</a>
+    </div>
+  </div>
+
+  <p class="pricing-note">Prices are starting points. Final cost depends on page count, content complexity, and turnaround. <a href="https://wa.me/2348147065225">Send us your brief</a> for an exact quote.</p>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="sec-head">
+    <span class="sec-eyebrow">How It Works</span>
+    <h2 class="sec-h2 reveal">From Brief to<br>Finished Page</h2>
+    <p class="sec-p reveal">A clear, collaborative process — so you always know where your publication is and what's next.</p>
+  </div>
+
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Brief &amp; Strategy</div>
+      <div class="step-desc">We align on audience, goals, content structure, and visual direction. You get a timeline and clear deliverables list.</div>
+    </div>
+    <div class="step reveal d1">
+      <div class="step-num">02</div>
+      <div class="step-title">Design Direction</div>
+      <div class="step-desc">We develop 2–3 layout concepts and a cover direction. You choose, we refine.</div>
+    </div>
+    <div class="step reveal d2">
+      <div class="step-num">03</div>
+      <div class="step-title">Full Layout</div>
+      <div class="step-desc">Every page designed to grid — editorial flow, typography, images, infographics. You review and approve.</div>
+    </div>
+    <div class="step reveal d3">
+      <div class="step-num">04</div>
+      <div class="step-title">Print-Ready Delivery</div>
+      <div class="step-desc">We deliver press-ready print files and a digital PDF version. You take them to your printer of choice — or we can recommend one.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <span class="cta-sig reveal">— Magazine &amp; Publications</span>
+  <h2 class="cta-h2 reveal">Your next publication should be a<br><em>brand asset</em>, not a chore.</h2>
+  <p class="cta-sub reveal">Tell us what you need. We'll tell you exactly how we'd approach it — and what it'll cost.</p>
+  <div class="cta-btns reveal">
+    <a href="https://wa.me/2348147065225" class="btn-primary">Start a Publication &rarr;</a>
+    <a href="https://theprincekingsbrand.com" class="btn-outline">Back to Main Site</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="f-about">
+      <h3>The Princekings Brand</h3>
+      <p>Magazine &amp; Publications — part of The Princekings Brand global design agency. Premium editorial design for corporations and media companies.</p>
+      <div class="socials">
+        <a href="https://instagram.com/the_princekings_brand" class="soc">ig</a>
+        <a href="#" class="soc">in</a>
+        <a href="#" class="soc">tw</a>
+        <a href="#" class="soc">be</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Publication Types</h4>
+      <ul>
+        <li><a href="#projects">Annual Reports</a></li>
+        <li><a href="#projects">Corporate Magazines</a></li>
+        <li><a href="#projects">Commercial Magazines</a></li>
+        <li><a href="#projects">Brand Brochures</a></li>
+        <li><a href="#projects">Brand Newsletters</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Other Services</h4>
+      <ul>
+        <li><a href="https://brand.theprincekingsbrand.com">Brand Identity</a></li>
+        <li><a href="https://social.theprincekingsbrand.com">Social Media</a></li>
+        <li><a href="https://print.theprincekingsbrand.com">Print &amp; Packaging</a></li>
+        <li><a href="https://score.theprincekingsbrand.com">Brand Scorecard</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/2348147065225">WhatsApp Us</a></li>
+        <li><a href="mailto:hello@theprincekingsbrand.com">hello@theprincekingsbrand.com</a></li>
+        <li><a href="https://theprincekingsbrand.com">Main Website</a></li>
+        <li><a href="https://score.theprincekingsbrand.com">Score My Brand</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <p>&copy; 2025 The Princekings Brand &nbsp;·&nbsp; All Rights Reserved</p>
+    <a href="https://theprincekingsbrand.com">&larr; Back to Main Site</a>
+  </div>
+</footer>
+
+<script>
+  // ── CURSOR ──
+  const cur = document.getElementById('cur');
+  const ring = document.getElementById('cur-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function tick() {
+    cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+    rx += (mx - rx) * 0.13; ry += (my - ry) * 0.13;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(tick);
+  })();
+  document.querySelectorAll('a, .proj-card, .what-card, .price-card, .step, .filter-tab').forEach(el => {
+    el.addEventListener('mouseenter', () => { cur.style.width = '14px'; cur.style.height = '14px'; ring.style.width = '48px'; ring.style.height = '48px'; });
+    el.addEventListener('mouseleave', () => { cur.style.width = '8px'; cur.style.height = '8px'; ring.style.width = '32px'; ring.style.height = '32px'; });
+  });
+
+  // ── NAV SCROLL ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+
+  // ── FILTER TABS ──
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      document.querySelectorAll('.proj-card').forEach(card => {
+        if (filter === 'all' || card.dataset.cat === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      // remove featured span on filtered view
+      document.querySelectorAll('.proj-card').forEach(card => {
+        if (filter !== 'all') {
+          card.style.gridColumn = '';
+        } else {
+          if (card.classList.contains('featured')) card.style.gridColumn = 'span 2';
+        }
+      });
+    });
+  });
+
+  // ── PROJECT DATA ──
+  // SWAP images: replace the `img` URL in each project object with your real project image
+  const projects = [
+    {
+      tag: 'Annual Report · Corporate · 2024',
+      title: 'Vantage Corp — Annual Report 2024',
+      img: 'https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=1200&q=85', /* SWAP */
+      cat: 'annual-report',
+      desc: 'A 52-page flagship annual report for a pan-African financial services group distributed to 300+ institutional investors across 12 countries. The brief: make dense financial data feel like a premium editorial experience — not a compliance document.',
+      results: [
+        { num: '300+', label: 'Copies distributed across 12 countries' },
+        { num: '52', label: 'Pages of editorial design' },
+        { num: '4×', label: 'Increase in investor engagement reported' }
+      ],
+      deliverables: ['52-Page Layout', 'Custom Infographics', 'Data Visualisations', 'Photography Direction', '3 Cover Concepts', 'Print-Ready PDF', 'Digital PDF Version']
+    },
+    {
+      tag: 'Commercial Magazine · 2024',
+      title: 'Meridian Quarterly',
+      img: 'https://images.unsplash.com/photo-1512314889357-e157c22f938d?w=1200&q=85', /* SWAP */
+      cat: 'commercial-mag',
+      desc: 'A premium quarterly business lifestyle magazine targeting C-suite executives across West Africa. From issue one, the publication needed to feel like it had always existed — authoritative, beautiful, and worth subscribing to.',
+      results: [
+        { num: '4', label: 'Issues designed per year' },
+        { num: '2,500', label: 'Print run per issue' },
+        { num: '60%', label: 'Subscriber retention after issue one' }
+      ],
+      deliverables: ['Full Issue Design', 'Cover Photography Direction', 'Feature Spread Layouts', 'Ad Page Templates', 'Print-Ready Files', 'Digital Edition']
+    },
+    {
+      tag: 'Brand Brochure · 2024',
+      title: 'Apex Group — Brand Profile',
+      img: 'https://images.unsplash.com/photo-1634942537034-2531766767d1?w=1200&q=85', /* SWAP */
+      cat: 'brochure',
+      desc: 'A 24-page brand brochure and company profile designed as the definitive leave-behind for executive pitches and partnership conversations. The brief was clear: this document must make the decision-maker want to call back.',
+      results: [
+        { num: '24', label: 'Pages of brand storytelling' },
+        { num: '3', label: 'Major partnerships closed using this brochure' },
+        { num: '100%', label: 'Client satisfaction on delivery' }
+      ],
+      deliverables: ['24-Page Brand Profile', 'Company Overview Spreads', 'Leadership Pages', 'Service Showcases', 'Print-Ready PDF', 'Digital Interactive Version']
+    },
+    {
+      tag: 'Corporate Magazine · 2023',
+      title: 'Apex Group — Stakeholder Magazine',
+      img: 'https://images.unsplash.com/photo-1553484771-371a605b060b?w=1200&q=85', /* SWAP */
+      cat: 'corporate-mag',
+      desc: 'A twice-yearly stakeholder publication for a logistics conglomerate covering performance highlights, company culture, leadership interviews, and strategic direction. Designed to keep employees, investors, and partners aligned and invested.',
+      results: [
+        { num: '2×', label: 'Yearly issues designed and delivered' },
+        { num: '36', label: 'Pages per issue' },
+        { num: '500+', label: 'Copies distributed per issue' }
+      ],
+      deliverables: ['36-Page Layout', 'Feature Article Spreads', 'Interview Photography Direction', 'Infographic Design', 'Print-Ready PDF', 'Digital Version']
+    },
+    {
+      tag: 'Brand Newsletter · 2024',
+      title: 'Solace Labs — Quarterly Newsletter',
+      img: 'https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=1200&q=85', /* SWAP */
+      cat: 'newsletter',
+      desc: 'A quarterly print and digital newsletter for a premium skincare brand — keeping customers, stockists, and brand partners engaged between product launches. Content structure, editorial design, and print-ready files delivered every quarter.',
+      results: [
+        { num: '4×', label: 'Issues delivered per year' },
+        { num: '16', label: 'Pages per issue' },
+        { num: '40%', label: 'Open rate on digital edition' }
+      ],
+      deliverables: ['16-Page Newsletter Layout', 'Content Structure', 'Editorial Design', 'Print-Ready PDF', 'Digital Email Version', 'Quarterly Delivery']
+    }
+  ];
+
+  function openModal(i) {
+    const p = projects[i];
+    document.getElementById('modal-tag').textContent   = p.tag;
+    document.getElementById('modal-title').textContent = p.title;
+    document.getElementById('modal-desc').textContent  = p.desc;
+    document.getElementById('modal-img').src           = p.img;
+    document.getElementById('modal-img').alt           = p.title;
+
+    // Results
+    document.getElementById('modal-results').innerHTML = p.results.map(r =>
+      `<div class="result-item">
+        <div class="result-num">${r.num}</div>
+        <div class="result-label">${r.label}</div>
+      </div>`
+    ).join('');
+
+    // Deliverables
+    document.getElementById('modal-deliverables').innerHTML = p.deliverables.map(d =>
+      `<span class="deliv-tag">${d}</span>`
+    ).join('');
+
+    // Similar projects in same category
+    const similar = projects.filter((proj, idx) => proj.cat === p.cat && idx !== i);
+    const catLabel = p.tag.split('·')[0].trim();
+    document.getElementById('modal-similar-label').textContent = `More ${catLabel} Projects`;
+
+    if (similar.length > 0) {
+      document.getElementById('modal-similar-grid').innerHTML = similar.map((s, idx) =>
+        `<div class="sim-card" onclick="openModal(${projects.indexOf(s)})">
+          <div class="sim-img"><img src="${s.img}" alt="${s.title}" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div class="sim-meta">
+            <div class="sim-tag">${s.tag.split('·')[0].trim()}</div>
+            <div class="sim-title">${s.title}</div>
+          </div>
+        </div>`
+      ).join('');
+      document.querySelector('.modal-similar').style.display = 'block';
+    } else {
+      document.querySelector('.modal-similar').style.display = 'none';
+    }
+
+    document.getElementById('proj-modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('proj-modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('proj-modal')) closeModal();
+  }
+
+  // ── SCROLL REVEAL ──
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
